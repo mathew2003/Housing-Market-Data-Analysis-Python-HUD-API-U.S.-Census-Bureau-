@@ -26,7 +26,7 @@ This project asks how vacancy rates relate to 2-bedroom Fair Market Rent (FMR) a
 - Loaded four Census ACS CSVs, pulled the 5-digit county FIPS code out of each `geo_id`, and removed missing-data placeholders.
 - Calculated `vacancy_rate = total_vacant / total_housing_units * 100`.
 - Merged everything on FIPS code and dropped duplicate counties.
-- Result: **3,211 counties across 51 states** (including DC) in `FinalProjectdataset.csv`.
+- Result: **3,211 counties across 49 states, DC, and Puerto Rico** in `FinalProjectdataset.csv`.
 - Made two histograms: median household income and Fair Market Rent.
 
 Libraries: `requests`, `pandas`, `time`, `matplotlib`, `seaborn`.
@@ -62,6 +62,7 @@ Significance: *** p<0.01, ** p<0.05, * p<0.1.
 - `total_housing_units` counts all housing units, not only rental units.
 - Data covers one year (2023) because the Census files used end at 2023.
 - The high-income model uses only 248 counties, so its estimates are less precise.
+- Connecticut is not in the dataset. Its county codes did not match between the HUD and Census files, so those counties dropped out in the merge.
 
 ## Files
 
@@ -72,18 +73,4 @@ Significance: *** p<0.01, ** p<0.05, * p<0.1.
 | `OLS Regressions.Rmd` | R code for the three regressions and the results table |
 | `OLS Regression Results.pdf` | Rendered R output |
 | `ACSDT5Y2023.B19013-Data.csv` | Census median household income |
-| `ACSDT5Y2023.B25002-Data.csv` | Census total housing units |
-| `Vacany.csv` | Census vacant housing units |
-| `Householdswithchildren.csv` | Census families with children |
-
-## How to reproduce
-
-1. Get a free API token from HUD USER (huduser.gov) and put it in the `API_Key` variable in the notebook. Do not commit the key.
-2. Keep the Census CSVs in the same folder as the notebook.
-3. Run the notebook to create `FinalProjectdataset.csv`.
-4. Open `OLS Regressions.Rmd` in RStudio and knit it to reproduce the regressions.
-
-## Data sources
-
-- HUD USER Fair Market Rent API
-- U.S. Census Bureau, American Community Survey 5-Year Estimates, 2023
+|
