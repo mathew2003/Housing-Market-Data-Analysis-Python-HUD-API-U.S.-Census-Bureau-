@@ -70,7 +70,7 @@ Significance: *** p<0.01, ** p<0.05, * p<0.1.
 | `Python API Data Extraction.ipynb` | Pulls HUD data, cleans Census data, builds the final dataset, makes histograms |
 | `FinalProjectdataset.csv` | Final merged county-level dataset |
 | `OLS Regressions.Rmd` | R code for the three regressions and the results table |
-| `RStudio OLS Regressions.html` | Rendered R output |
+| `OLS Regression Results.pdf` | Rendered R output |
 | `ACSDT5Y2023.B19013-Data.csv` | Census median household income |
 | `ACSDT5Y2023.B25002-Data.csv` | Census total housing units |
 | `Vacany.csv` | Census vacant housing units |
