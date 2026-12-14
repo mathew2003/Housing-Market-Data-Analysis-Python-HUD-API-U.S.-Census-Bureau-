@@ -20,11 +20,11 @@ Motivation: This is an important research topic because vacancy rates and fair m
 
 Dependent Variable: fmr_2bed (Rent for a 2 bedroom rental unit)
 
-Independent Variable: vacancy_rate (The percent of rental units that are vacant for rent)
+Independent Variable: vacancy_rate (The percent of all housing units in a county that are vacant)
 
 Controls:
 
-total_housing_units (Total number of rental units this includes apartments, houses, etc)
+total_housing_units (Total number of housing units in the county, including apartments, houses, etc)
 
 median_income (People's Income in dollars)
 
@@ -102,7 +102,6 @@ The table below displays all three regressions side by side for easy comparison.
 
 ```{r, results='asis'}
 #This table lets me create a singular table that lets me see all three of my regressions
-#I used claude for this section to put the stargazer table together
 stargazer(reg_full, reg_filtered, reg_preferred,
           type             = "latex",
           title            = "OLS Regression Results: Fair Market Rent (2-Bedroom)",
